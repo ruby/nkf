@@ -164,3 +164,102 @@ module Kconv
   #
   def self.toutf8: (String str) -> String
 end
+
+class String
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#kconv(to_enc, from_enc)
+  # -->
+  # Convert `self` to `to_enc`. `to_enc` and `from_enc` are given as constants of
+  # Kconv or Encoding objects.
+  #
+  def kconv: (Encoding out_code, ?Encoding? in_code) -> String
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#tojis   => string
+  # -->
+  # Convert `self` to ISO-2022-JP
+  #
+  def tojis: () -> String
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#toeuc   => string
+  # -->
+  # Convert `self` to EUC-JP
+  #
+  def toeuc: () -> String
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#tosjis   => string
+  # -->
+  # Convert `self` to Shift_JIS
+  #
+  def tosjis: () -> String
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#toutf8   => string
+  # -->
+  # Convert `self` to UTF-8
+  #
+  def toutf8: () -> String
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#toutf16   => string
+  # -->
+  # Convert `self` to UTF-16
+  #
+  def toutf16: () -> String
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#toutf32   => string
+  # -->
+  # Convert `self` to UTF-32
+  #
+  def toutf32: () -> String
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#tolocale   => string
+  # -->
+  # Convert `self` to locale encoding
+  #
+  def tolocale: () -> String
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#iseuc   => true or false
+  # -->
+  # Returns whether `self`'s encoding is EUC-JP or not.
+  #
+  def iseuc: () -> bool
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#issjis   => true or false
+  # -->
+  # Returns whether `self`'s encoding is Shift_JIS or not.
+  #
+  def issjis: () -> bool
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#isjis   => true or false
+  # -->
+  # Returns whether `self`'s encoding is ISO-2022-JP or not.
+  #
+  def isjis: () -> bool
+
+  # <!--
+  #   rdoc-file=lib/kconv.rb
+  #   - String#isutf8   => true or false
+  # -->
+  # Returns whether `self`'s encoding is UTF-8 or not.
+  #
+  def isutf8: () -> bool
+end

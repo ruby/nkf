@@ -60,3 +60,46 @@ class KconvTest < Test::Unit::TestCase
     assert_const_type "::Encoding", "Kconv::UTF8"
   end
 end
+
+class KconvStringTest < Test::Unit::TestCase
+  include TestHelper
+  library "nkf"
+  testing "::String"
+
+  def test_kconv
+    assert_send_type "(::Encoding) -> ::String",
+                     "abc", :kconv, Kconv::EUC
+    assert_send_type "(::Encoding, ::Encoding) -> ::String",
+                     "abc", :kconv, Kconv::EUC, Kconv::UTF8
+    assert_send_type "(::Encoding, nil) -> ::String",
+                     "abc", :kconv, Kconv::EUC, nil
+  end
+
+  def test_converters
+    assert_send_type "() -> ::String",
+                     "abc", :toeuc
+    assert_send_type "() -> ::String",
+                     "abc", :tojis
+    assert_send_type "() -> ::String",
+                     "abc", :tolocale
+    assert_send_type "() -> ::String",
+                     "abc", :tosjis
+    assert_send_type "() -> ::String",
+                     "abc", :toutf16
+    assert_send_type "() -> ::String",
+                     "abc", :toutf32
+    assert_send_type "() -> ::String",
+                     "abc", :toutf8
+  end
+
+  def test_predicates
+    assert_send_type "() -> bool",
+                     "abc", :iseuc
+    assert_send_type "() -> bool",
+                     "abc", :isjis
+    assert_send_type "() -> bool",
+                     "abc", :issjis
+    assert_send_type "() -> bool",
+                     "abc", :isutf8
+  end
+end
